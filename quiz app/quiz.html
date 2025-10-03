@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+  <title>Quiz App</title>
+</head>
+<body class="bg-gradient-to-br from-slate-800 via-slate-950 to-slate-800 text-gray-200 flex justify-center items-center min-h-screen p-4">
+
+  <div id="intro" class="absolute inset-0 m-auto w-full max-w-md space-y-6 text-center
+      flex flex-col justify-center items-center h-full transition-all duration-500 ease-in-out">
+
+    <div class="flex justify-center">
+      <div class="w-24 h-24 flex items-center justify-center bg-sky-500 rounded-full text-5xl shadow-lg">
+        💡
+      </div>
+    </div>
+
+    <p class="text-2xl font-semibold">Choose a Quiz Category</p>
+
+    <div class="flex flex-col gap-4 w-full">
+      <button type="button" data-section="htmlcss" class="quiz-section-btn bg-sky-500 py-3 px-6 rounded-md hover:bg-sky-600 w-full">HTML & CSS</button>
+      <button type="button" data-section="java" class="quiz-section-btn bg-emerald-500 py-3 px-6 rounded-md hover:bg-emerald-600 w-full">Java</button>
+      <button type="button" data-section="python" class="quiz-section-btn bg-purple-500 py-3 px-6 rounded-md hover:bg-purple-600 w-full">Python</button>
+    </div>
+
+  </div>
+
+  <main class="w-full max-w-xl space-y-6 scale-0 transition-all duration-500">
+    <div id="question-markers" class="flex justify-between gap-2"></div>
+
+    <div class="text-right">
+      <span id="question-num" class="text-sky-500">1</span>/<span id="questions-total">10</span>
+    </div>
+
+    <h2 id="question-title" class="text-center text-2xl font-semibold">The question</h2>
+
+    <section id="question-wrapper" class="space-y-4"></section>
+
+    <button type="button" id="next-question-btn"
+      class="bg-sky-500 py-3 px-6 rounded-md transition hover:bg-sky-600 flex items-center gap-2 mx-auto disabled:opacity-50"
+      disabled>
+      Next <span class="material-symbols-outlined">arrow_right_alt</span>
+    </button>
+  </main>
+
+  <dialog id="end-dialog" class="absolute inset-0 m-auto w-fit h-fit bg-slate-800 text-white text-xl text-center rounded-xl p-8 space-y-6 scale-0 transition-all duration-500 ease-in-out">
+    <h2>🎉 Congratulations!<br>You scored <span id="total-correct-answers">0</span>/<span id="total-questions">10</span></h2>
+    <button type="button" id="restart-btn" class="bg-sky-500 py-3 px-6 rounded-md hover:bg-sky-600 transition">Try again</button>
+  </dialog>
+
+  <template id="tpl-answer">
+    <div>
+      <input type="radio" name="answer" id="" value="" class="sr-only peer">
+      <label for=""
+        class="block text-center py-4 px-6 rounded-md transition relative cursor-pointer
+               peer-checked:before:opacity-100
+               before:absolute before:inset-0 before:bg-slate-700 before:rounded-md before:opacity-30 hover:before:opacity-50">
+        answer
+      </label>
+    </div>
+  </template>
+
+  <script src="./quiz.js"></script>
+</body>
+</html>
